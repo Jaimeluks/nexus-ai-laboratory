@@ -1,0 +1,130 @@
+openapi: 3.1.0
+info:
+  title: NEXUS AI Laboratory API
+  version: 1.0.0
+  description: >
+    Contrato planejado para um backend futuro. Esta especificação não representa
+    um servidor existente e não é chamada pelo aplicativo local.
+servers:
+  - url: https://api.example.invalid
+    description: Endereço ilustrativo; substituir somente quando houver backend real.
+security:
+  - bearerAuth: []
+paths:
+  /api/v1/health:
+    get:
+      summary: Verificar disponibilidade do serviço
+      security: []
+      responses:
+        "200":
+          description: Serviço disponível
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, version]
+                properties:
+                  status: { type: string, const: ok }
+                  version: { type: string }
+        "503":
+          $ref: "#/components/responses/ServiceUnavailable"
+  /api/v1/records:
+    get:
+      summary: Listar registros do usuário autenticado
+      responses:
+        "200":
+          description: Lista paginada
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, nextCursor]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/Record" }
+                  nextCursor: { type: [string, "null"] }
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    post:
+      summary: Criar um registro
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RecordInput" }
+      responses:
+        "201":
+          description: Registro criado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Record" }
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /api/v1/records/{recordId}:
+    parameters:
+      - name: recordId
+        in: path
+        required: true
+        schema: { type: string, minLength: 1, maxLength: 128 }
+    delete:
+      summary: Excluir um registro do usuário autenticado
+      responses:
+        "204":
+          description: Registro excluído
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    RecordInput:
+      type: object
+      additionalProperties: false
+      required: [title, body]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 90 }
+        body: { type: string, minLength: 1, maxLength: 5000 }
+    Record:
+      allOf:
+        - $ref: "#/components/schemas/RecordInput"
+        - type: object
+          required: [id, createdAt]
+          properties:
+            id: { type: string, maxLength: 128 }
+            createdAt: { type: string, format: date-time }
+    Error:
+      type: object
+      required: [error, message, requestId]
+      properties:
+        error: { type: string }
+        message: { type: string, maxLength: 300 }
+        requestId: { type: string }
+  responses:
+    BadRequest:
+      description: Entrada inválida
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    Unauthorized:
+      description: Autenticação ausente ou inválida
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    NotFound:
+      description: Recurso não encontrado
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+    ServiceUnavailable:
+      description: Serviço indisponível
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }

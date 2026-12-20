@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="NEXUS AI — laboratório de inteligência, análise e simulação.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/nexus-icon.svg" type="image/svg+xml">
+  <title>NEXUS AI — Laboratory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Pular para o conteúdo principal</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="NEXUS AI início">
+        <span class="brand-mark">N</span>
+        <span><strong>NEXUS</strong><small>AI LABORATORY</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="overview" aria-current="page"><span>◈</span> Visão geral</button>
+        <button class="nav-item" data-view="compute"><span>⌘</span> Núcleo de cálculos</button>
+        <button class="nav-item" data-view="simulator"><span>▦</span> Simulador</button>
+        <button class="nav-item" data-view="data"><span>▤</span> Banco de dados</button>
+        <button class="nav-item" data-view="console"><span>›_</span> Console</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Configurações</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-line"><i></i> SISTEMA OPERACIONAL</div>
+        <small>NEXUS CORE · v1.3.0</small>
+      </div>
+    </aside>
+
+    <main class="main" id="mainContent" tabindex="-1" aria-label="Conteúdo principal">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="breadcrumb" aria-label="Localização atual">NEXUS <span aria-hidden="true">/</span> <b id="crumb">Visão geral</b></div>
+        <div class="top-actions"><span class="live-dot" aria-hidden="true"></span><span>LOCAL MODE</span><button class="install-btn" id="installApp" type="button" hidden>Instalar</button><div class="avatar">NX</div></div>
+      </header>
+
+      <section class="view active" id="view-overview" aria-label="Visão geral" aria-hidden="false">
+        <div class="hero">
+          <div>
+            <div class="eyebrow"><span class="pulse"></span> LABORATÓRIO EXPERIMENTAL</div>
+            <h1>Explore. Calcule.<br><em>Construa o futuro.</em></h1>
+            <p>Um ambiente modular para análise, processamento e simulação.</p>
+            <button class="primary-btn" data-go="compute">Abrir núcleo <span>↗</span></button>
+          </div>
+          <div class="orb-wrap"><div class="orb"><div class="orb-core">NX</div></div><div class="orb-caption">NEXUS CORE <b>● ONLINE</b></div></div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">MONITORAMENTO</span><h2>Painel do sistema</h2></div><span class="subtle">ATUALIZAÇÃO LOCAL</span></div>
+        <div class="metric-grid">
+          <article class="metric-card"><span>STATUS DO NÚCLEO</span><strong class="metric-value green">OPERACIONAL</strong><small>Todos os módulos locais ativos</small></article>
+          <article class="metric-card"><span>OPERAÇÕES EXECUTADAS</span><strong class="metric-value" id="operationCount">000</strong><small>Desde que esta sessão começou</small></article>
+          <article class="metric-card"><span>REGISTROS SALVOS</span><strong class="metric-value" id="recordCount">000</strong><small>Armazenamento neste navegador</small></article>
+        </div>
+        <div class="module-grid">
+          <button class="module-card" data-go="compute"><span class="module-icon">⌘</span><span class="module-tag">01 / PROCESSAMENTO</span><strong>Núcleo de cálculos</strong><small>Execute operações matemáticas e acompanhe o histórico.</small><b>ABRIR MÓDULO ↗</b></button>
+          <button class="module-card" data-go="simulator"><span class="module-icon">▦</span><span class="module-tag">02 / SIMULAÇÃO</span><strong>Laboratório de desempenho</strong><small>Explore cenários de carga e comportamento de sistema.</small><b>ABRIR MÓDULO ↗</b></button>
+          <button class="module-card" data-go="data"><span class="module-icon">▤</span><span class="module-tag">03 / ARMAZENAMENTO</span><strong>Banco de dados local</strong><small>Guarde notas e resultados no próprio dispositivo.</small><b>ABRIR MÓDULO ↗</b></button>
+          <button class="module-card" data-go="console"><span class="module-icon">›_</span><span class="module-tag">04 / DIAGNÓSTICO</span><strong>Console do sistema</strong><small>Veja eventos e mensagens do NEXUS CORE.</small><b>ABRIR MÓDULO ↗</b></button>
+        </div>
+      </section>
+
+      <section class="view" id="view-compute" aria-label="Núcleo de cálculos" aria-hidden="true">
+        <div class="page-title"><span class="eyebrow">MÓDULO 01</span><h1>Núcleo de cálculos</h1><p>Um motor matemático local para operações rápidas.</p></div>
+        <div class="panel calculator-panel">
+          <div class="panel-head"><div><span class="eyebrow">COMPUTE ENGINE</span><h2>Executar operação</h2></div><span class="chip">LOCAL ENGINE</span></div>
+          <label for="expression">Expressão matemática</label>
+          <input id="expression" class="text-input" inputmode="decimal" autocomplete="off" placeholder="Ex.: (125 * 4) / 5 + 18">
+          <div class="hint">Permitido: números, +, −, ×, ÷, parênteses e decimais.</div>
+          <button class="primary-btn" id="calculateBtn">Executar cálculo <span>↗</span></button>
+          <div class="result-box"><span>RESULTADO</span><strong id="calcResult" role="status" aria-live="polite" aria-atomic="true">Aguardando entrada...</strong></div>
+        </div>
+        <div class="panel"><div class="panel-head"><h2>Histórico recente</h2><button class="text-btn" id="clearHistory">Limpar histórico</button></div><div id="calcHistory" class="history-empty">Nenhuma operação nesta sessão.</div></div>
+      </section>
+
+      <section class="view" id="view-simulator" aria-label="Laboratório de desempenho" aria-hidden="true">
+        <div class="page-title"><span class="eyebrow">MÓDULO 02</span><h1>Laboratório de desempenho</h1><p>Simulação demonstrativa de carga computacional. Não mede o hardware real.</p></div>
+        <div class="sim-layout">
+          <div class="panel">
+            <div class="panel-head"><div><span class="eyebrow">SCENARIO CONTROL</span><h2>Configurar carga</h2></div><span class="chip">SANDBOX</span></div>
+            <label for="loadRange">Intensidade da carga <b id="loadValue">50%</b></label>
+            <input id="loadRange" type="range" min="1" max="100" value="50">
+            <label for="durationRange">Duração da simulação <b id="durationValue">10 s</b></label>
+            <input id="durationRange" type="range" min="5" max="30" value="10" step="5">
+            <button class="primary-btn" id="runSimulation">Iniciar simulação <span>▶</span></button>
+            <button class="secondary-btn" id="stopSimulation" disabled>Interromper</button>
+          </div>
+          <div class="panel telemetry">
+            <span class="eyebrow">TELEMETRIA SIMULADA</span>
+            <div class="telemetry-number" id="simLoad" aria-live="polite">50<span>%</span></div>
+            <div class="meter" role="progressbar" aria-label="Intensidade simulada" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="simProgress"><i id="meterFill"></i></div>
+            <div class="telemetry-row"><span>Estado</span><b id="simState">EM ESPERA</b></div>
+            <div class="telemetry-row"><span>Tempo restante</span><b id="simTime">—</b></div>
+            <div class="telemetry-row"><span>Índice estimado</span><b id="simIndex">500 pts</b></div>
+            <p class="hint">Índice fictício calculado a partir da intensidade selecionada.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-data" aria-label="Banco de dados" aria-hidden="true">
+        <div class="page-title"><span class="eyebrow">MÓDULO 03</span><h1>Banco de dados</h1><p>Notas e registros persistidos no armazenamento local do navegador.</p></div>
+        <div class="panel">
+          <div class="panel-head"><h2>Novo registro</h2><span class="chip">LOCAL STORAGE</span></div>
+          <label for="recordTitle">Título</label><input id="recordTitle" class="text-input" placeholder="Ex.: Ideia para o projeto">
+          <label for="recordBody">Conteúdo</label><textarea id="recordBody" class="text-input" rows="4" placeholder="Escreva uma nota ou resultado..."></textarea>
+          <button class="primary-btn" id="saveRecord">Salvar registro <span>↗</span></button>
+        </div>
+        <div class="panel"><div class="panel-head"><h2>Registros armazenados</h2><button class="text-btn" id="clearRecords">Apagar todos</button></div>
+          <div class="data-actions"><button class="secondary-btn" id="exportRecords">Exportar JSON</button><button class="secondary-btn" id="importRecords">Importar JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+          <p class="hint" id="dataTransferStatus" aria-live="polite">Importações são validadas antes de serem adicionadas.</p>
+          <div id="recordsList" class="history-empty">Nenhum registro salvo.</div></div>
+      </section>
+
+      <section class="view" id="view-console" aria-label="Console e diagnóstico" aria-hidden="true">
+        <div class="page-title"><span class="eyebrow">MÓDULO 04</span><h1>Console e diagnóstico</h1><p>Eventos, integridade dos módulos e verificações locais do NEXUS CORE.</p></div>
+        <div class="panel diagnostic-panel">
+          <div class="panel-head"><div><span class="eyebrow">CORE HEALTH CHECK</span><h2>Saúde do sistema</h2></div><span class="chip" id="healthStatus">AGUARDANDO TESTES</span></div>
+          <p class="hint" id="healthSummary">Execute os testes para verificar os módulos locais.</p>
+          <div id="diagnosticResults" class="diagnostic-results" aria-live="polite"><p class="history-empty">Nenhum diagnóstico executado nesta sessão.</p></div>
+          <button class="primary-btn" id="runDiagnostics">Executar diagnóstico <span>↻</span></button>
+          <button class="secondary-btn" id="exportDiagnosticReport">Exportar relatório técnico JSON</button>
+          <p class="hint" id="diagnosticExportStatus" aria-live="polite">O relatório contém contagens e estados, sem o conteúdo das suas notas.</p>
+        </div>
+        <div class="panel error-panel">
+          <div class="panel-head"><div><span class="eyebrow">ERROR MONITOR</span><h2>Falhas detectadas</h2></div><button class="text-btn" id="clearErrors">Limpar histórico</button></div>
+          <p class="hint" id="errorSummary">Nenhuma falha registrada nesta sessão.</p>
+          <div id="errorOutput" class="error-output" aria-live="polite"><p class="history-empty">Monitoramento ativo após inicialização.</p></div>
+        </div>
+        <div class="panel task-panel">
+          <div class="panel-head"><div><span class="eyebrow">TASK ORCHESTRATOR</span><h2>Fila de tarefas locais</h2></div><span class="chip">LOCAL QUEUE</span></div>
+          <p class="hint">Execute verificações controladas e acompanhe o estado de cada tarefa.</p>
+          <div class="task-actions">
+            <button class="primary-btn" id="runTaskChecks">Executar verificações <span>▶</span></button>
+            <button class="secondary-btn" id="clearFinishedTasks">Limpar concluídas</button>
+          </div>
+          <p class="hint" id="taskSummary" aria-live="polite">Nenhuma tarefa executada nesta sessão.</p>
+          <div id="taskOutput" class="task-output" aria-live="polite"><p class="history-empty">A fila está vazia.</p></div>
+        </div>
+        <div class="panel console-panel"><div class="console-top"><span></span><span></span><span></span><b>nexus-core — session</b></div><div id="consoleOutput" class="console-output"></div></div>
+      </section>
+
+      <section class="view" id="view-settings" aria-label="Configurações" aria-hidden="true">
+        <div class="page-title"><span class="eyebrow">SISTEMA</span><h1>Configurações</h1><p>Preferências armazenadas somente neste navegador.</p></div>
+        <div class="panel settings-panel">
+          <div class="panel-head"><div><span class="eyebrow">PREFERÊNCIAS LOCAIS</span><h2>Interface</h2></div><span class="chip">NESTE DISPOSITIVO</span></div>
+          <label class="setting-row" for="compactMode"><span><b>Modo compacto</b><small>Reduz espaçamentos entre painéis.</small></span><input id="compactMode" type="checkbox"></label>
+          <label class="setting-row" for="reduceMotion"><span><b>Reduzir animações</b><small>Desativa movimentos decorativos da interface.</small></span><input id="reduceMotion" type="checkbox"></label>
+          <p class="hint" id="settingsStatus" aria-live="polite">As preferências são salvas automaticamente.</p>
+          <button class="secondary-btn" id="resetSettings">Restaurar padrões</button>
+        </div>
+        <div class="panel pwa-panel">
+          <div class="panel-head"><div><span class="eyebrow">APP EXPERIENCE</span><h2>Instalação e modo offline</h2></div><span class="chip">PWA</span></div>
+          <p class="hint" id="pwaStatus" role="status">Verificando disponibilidade…</p>
+          <p class="hint" id="pwaHelp">A instalação e o cache offline exigem HTTPS ou localhost.</p>
+        </div>
+      </section>
+
+      <footer> NEXUS AI <span>·</span> LABORATORY BUILD 1.3.0 <span>·</span> EXPERIMENTAL SOFTWARE</footer>
+    </main>
+  </div>
+  <script src="src/core/storage.js"></script>
+  <script src="src/core/backup.js"></script>
+  <script src="src/core/logger.js"></script>
+  <script src="src/core/error-monitor.js"></script>
+  <script src="src/core/diagnostics.js"></script>
+  <script src="src/core/service-client.js"></script>
+  <script src="src/modules/calculator.js"></script>
+  <script src="src/modules/simulator.js"></script>
+  <script src="src/modules/records.js"></script>
+  <script src="src/modules/test-runner.js"></script>
+  <script src="src/modules/task-manager.js"></script>
+  <script src="src/core/diagnostic-report.js"></script>
+  <script src="app.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>
